@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Eagle's Flight Design Tokens */
+    --color-bg-dark: #040d21;
+    --color-bg-primary: #0c1d3d;
+    --color-bg-light: #f0f4fa;
+    --color-surface: #162544;
+    --color-surface-glass: rgba(12, 29, 61, 0.65);
+    --color-glass-border: rgba(212, 175, 55, 0.2);
+    --color-text-primary: #f0f4fa;
+    --color-text-secondary: #8a9bb8;
+    --color-text-dark: #0c1d3d;
+    --color-accent-gold: #d4af37;
+    --color-accent-gold-light: #e8c957;
+    --color-accent-blue: #3b82f6;
+    --color-accent-cyan: #22d3ee;
+    --color-border: rgba(138, 155, 184, 0.15);
+    --color-success: #10b981;
+    --color-warning: #f59e0b;
+    --color-deal-red: #ef4444;
+
+    /* Spacing */
+    --space-section: clamp(80px, 12vh, 160px);
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+
+    /* Shadows */
+    --shadow-glow: 0 0 40px rgba(212, 175, 55, 0.15);
+    --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.25);
+    --shadow-float: 0 20px 60px rgba(0, 0, 0, 0.4);
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, #d4af37, #e8c957, #d4af37);
+    --gradient-dark: linear-gradient(180deg, #040d21, #0c1d3d);
+    --gradient-sky: linear-gradient(180deg, #0c1d3d 0%, #1a3a6b 50%, #2563eb 100%);
+
+    /* shadcn overrides */
+    --background: 220 60% 8%;
+    --foreground: 220 30% 96%;
+    --card: 220 50% 12%;
+    --card-foreground: 220 30% 96%;
+    --popover: 220 50% 12%;
+    --popover-foreground: 220 30% 96%;
+    --primary: 43 65% 52%;
+    --primary-foreground: 220 60% 8%;
+    --secondary: 220 40% 18%;
+    --secondary-foreground: 220 30% 96%;
+    --muted: 220 40% 18%;
+    --muted-foreground: 220 20% 60%;
+    --accent: 220 40% 18%;
+    --accent-foreground: 220 30% 96%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 20% 20%;
+    --input: 220 20% 20%;
+    --ring: 43 65% 52%;
+    --radius: 0.625rem;
+    --sidebar-background: 220 60% 8%;
+    --sidebar-foreground: 220 30% 96%;
+    --sidebar-primary: 43 65% 52%;
+    --sidebar-primary-foreground: 220 60% 8%;
+    --sidebar-accent: 220 40% 18%;
+    --sidebar-accent-foreground: 220 30% 96%;
+    --sidebar-border: 220 20% 20%;
+    --sidebar-ring: 43 65% 52%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: auto; /* Lenis handles smooth scroll */
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Typography */
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg-dark);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-surface);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent-gold);
+  }
+
+  /* Selection */
+  ::selection {
+    background: rgba(212, 175, 55, 0.3);
+    color: var(--color-text-primary);
+  }
+}
+
+@layer components {
+  /* Glassmorphism card base */
+  .glass-card {
+    background: var(--color-surface-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--color-glass-border);
+  }
+
+  /* Gold gradient button */
+  .btn-gold {
+    background: var(--gradient-gold);
+    color: var(--color-bg-primary);
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  .btn-gold:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+  }
+
+  /* Outline button */
+  .btn-outline {
+    border: 1px solid var(--color-border);
+    background: transparent;
+    color: var(--color-text-primary);
+    transition: all 0.2s ease;
+  }
+
+  .btn-outline:hover {
+    background: rgba(212, 175, 55, 0.1);
+    border-color: var(--color-accent-gold);
+  }
+
+  /* Section container */
+  .container-ef {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Skeleton shimmer */
+  .skeleton-shimmer {
+    background: linear-gradient(90deg, var(--color-surface) 25%, rgba(138, 155, 184, 0.1) 50%, var(--color-surface) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease infinite;
+  }
+
+  /* Input focus ring */
+  .input-gold:focus {
+    border-color: var(--color-accent-gold);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+    outline: none;
+  }
+
+  /* Marquee container */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 30s linear infinite;
+  }
+
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+}
+
+@layer utilities {
+  /* Text gradient utility */
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
